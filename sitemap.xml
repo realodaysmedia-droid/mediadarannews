@@ -2,5 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mediadarannews.vercel.app/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?v=gallery</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?v=about</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=aramkosto</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=romanmusheghyan</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=armanbabayan</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=ivetamukuchyan</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=mkrticharzumanyan</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=arshavirmartirosyan</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=vnas</loc>
+  </url>
+  <url>
+    <loc>https://mediadarannews.vercel.app/?p=elenaborisenko</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
