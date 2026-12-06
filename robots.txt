@@ -1,4 +1,6 @@
+# MEDIADARANNEWS — robots.txt
 User-agent: *
 Allow: /
+Disallow: /*.mp4$
 
 Sitemap: https://mediadarannews.vercel.app/sitemap.xml
