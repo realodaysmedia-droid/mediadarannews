@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /assets/videos/ad
 
 Sitemap: https://mediadarannews.vercel.app/sitemap.xml
