@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mediadarannews.vercel.app/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?v=videos</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?v=gallery</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?v=about</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=aramkosto</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=romanmusheghyan</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=armanbabayan</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=ivetamukuchyan</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=mkrticharzumanyan</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=arshavirmartirosyan</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=vnas</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=rob</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=mont</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=tum</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediadarannews.vercel.app/?p=gar</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://mediadarannews.vercel.app/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?v=gallery</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?v=about</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=aramkosto</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=romanmusheghyan</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=armanbabayan</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=ivetamukuchyan</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=mkrticharzumanyan</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=arshavirmartirosyan</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=vnas</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=elenaborisenko</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mediadarannews.vercel.app/?p=armenpetrosyan</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
