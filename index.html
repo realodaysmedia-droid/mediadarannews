@@ -790,7 +790,7 @@ function ld(base){
  if(base){g[0].url=base;g[1].url=base}
  var ids={};
  PEOPLE.forEach(function(p){var x=p.i18n[lang],o={'@type':'Person','name':p.name,'alternateName':x.sub,'description':x.lead,'sameAs':p.links.map(function(l){return l[1]}).filter(function(u){return /^https?:/.test(u)&&u.indexOf('apple.com')<0&&u.indexOf('share.google')<0})};
-  if(p.born&&p.born.split('-').length>2)o.birthDate=p.born;if(base){o.url=base+'?p='+p.id;o['@id']=o.url}ids[p.id]=o;g.push(o)});
+  if(p.born&&p.born.split('-').length>2)o.birthDate=p.born;if(base){o.url=base+'?p='+p.id;o['@id']=o.url}if(p.id=='aramkosto'){o.jobTitle='Singer';o.nationality='Armenian'}ids[p.id]=o;g.push(o)});
  var vs=VID.map(function(v){var o={'@type':'VideoObject','name':t[v.t],'description':t[v.d],'duration':v.dur,'inLanguage':'hy','isFamilyFriendly':true};if(v.by)o.creator={'@type':'Person','name':'AramKosto','alternateName':ids.aramkosto?ids.aramkosto.alternateName:'Aram Kostanyan'};return o});
  g.push({'@type':'ItemList','name':t.n1,'itemListElement':vs.map(function(v,i){return {'@type':'ListItem','position':i+1,'item':v}})});
  var e=document.getElementById('ldjson');if(!e){e=document.createElement('script');e.type='application/ld+json';e.id='ldjson';document.head.appendChild(e)}
