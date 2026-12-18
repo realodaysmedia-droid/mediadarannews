@@ -1909,20 +1909,22 @@ function shirtAvatar(av){av.innerHTML='';av.style.borderRadius='18px';av.style.o
  av.onclick=()=>{const p=$('pvc');p.width=p.height=600;drawShirtTo(p);$('pv').classList.add('on')}}
 
 /* ===== 🎁 AramKosto պրոմոկոդ՝ 3 օր Premium + բոնուս (մինչև 21 նոյեմբեր) ===== */
-const APROMO={code:'ARAMKOSTO',minutes:30,ch:'premium'};
+const APROMO={code:'ARAMKOSTO',minutes:60,ch:'premium'};
 function trialTxt(id){const t=S.trial[id];if(!t||t@@LT@@=Date.now())return'';const m=Math.ceil((t-Date.now())/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return'@@LT@@br>⏳ Մնացել է՝ '+(d?d+' օր ':'')+(h?h+' ժ ':'')+(d?'':mm+' ր')}
 function trialCheck(){let ch=false;Object.keys(S.trial).forEach(id=>{if(S.trial[id]@@LT@@=Date.now()){delete S.trial[id];S.owned=S.owned.filter(x=>x!==id);if(S.sel===id)S.sel='aram';ch=true;try{toast('⌛ Premium AramKosto-ի 3 օրը ավարտվեց')}catch(e){}}});if(ch)try{save()}catch(e){}return ch}
 setInterval(()=>{if(trialCheck()){refresh();if($('shop').classList.contains('on'))renderShop()}},30000);
-/* ♾️ ARAMKOSTO՝ անվերջ կոպեկ և ալմաստ 30 րոպեով + կապույտ անիմացիոն ✔ անվան կողքին */
+/* ♾️ ARAMKOSTO՝ կոդը գործում է 1 ժամ (✔ + հաշվիչ), իսկ ստացած անվերջ կոպեկ և ալմաստը մնում է ընդմիշտ՝ առանց ժամանակի */
 const INF=999999999999;
 function infActive(){return !!(S.inf&&S.inf.until>Date.now())}
-function infFix(){if(infActive()){S.coins=INF;S.gems=INF}}
+function infForever(){if(S.inf&&!S.infPerm)S.infPerm=true;return !!S.infPerm}
+function infFix(){if(infActive()||infForever()){S.coins=INF;S.gems=INF}}
 function infBadge(){return infActive()?'@@LT@@span class="vfy" title="ARAMKOSTO">@@LT@@svg viewBox="0 0 24 24" aria-hidden="true">@@LT@@circle class="vb" cx="12" cy="12" r="11"/>@@LT@@path class="vc" d="M7 12.5l3.2 3.2L17 8.8"/>@@LT@@/svg>@@LT@@/span>':''}
 function infTick(){
- if(S.inf&&S.inf.until@@LT@@=Date.now()){S.coins=S.inf.c0||0;S.gems=S.inf.g0||0;S.inf=null;try{save()}catch(e){}try{toast('⌛ ARAMKOSTO-ի 30 րոպեն ավարտվեց')}catch(e){}return true}
+ if(S.inf&&S.inf.until@@LT@@=Date.now()){S.infPerm=true;S.coins=S.gems=INF;S.inf=null;try{save()}catch(e){}try{toast('⌛ ARAMKOSTO կոդի 1 ժամն ավարտվեց։ Անվերջ 🪙 և 💎-ը մնում են քեզ մոտ')}catch(e){}return true}
  return false}
 function infUi(){
  const on=infActive();let b=document.getElementById('infBd');
+ if(infForever()){['w1','w2','w3','w4','w5'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='∞'});document.querySelectorAll('.gmv').forEach(e=>e.textContent='∞')}
  if(!on){if(b)b.remove();return}
  const nm=$('mNm');
  if(!b){let w=document.getElementById('infRow');if(!w){w=document.createElement('div');w.id='infRow';w.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap';nm.parentNode.insertBefore(w,nm);w.appendChild(nm)}b=document.createElement('span');b.id='infBd';b.style.cssText='display:inline-flex;align-items:center;gap:5px';w.appendChild(b)}
@@ -1930,19 +1932,19 @@ function infUi(){
  b.innerHTML=infBadge()+'@@LT@@small style="font-size:12px;opacity:.75;font-weight:700">⏳ '+t+'@@LT@@/small>';
  ['w1','w2','w3','w4','w5'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='∞'});
  document.querySelectorAll('.gmv').forEach(e=>e.textContent='∞')}
-setInterval(()=>{if(infTick()){refresh();try{if($('shop').classList.contains('on'))renderShop()}catch(e){}}else if(infActive())infUi()},1000);
+setInterval(()=>{if(infTick()){refresh();try{if($('shop').classList.contains('on'))renderShop()}catch(e){}}else if(infActive()||infForever())infUi()},1000);
 function aramPromo(st){
- if(S.codes.includes(APROMO.code)){st.textContent=infActive()?'✅ Կոդն արդեն ակտիվ է':'⚠️ Այս կոդը արդեն օգտագործել ես';return}
+ if(S.codes.includes(APROMO.code)){st.textContent=infActive()?'✅ Կոդն արդեն ակտիվ է':'⌛ Կոդի 1 ժամն ավարտվել է, այլևս չի գործում';return}
  S.codes.push(APROMO.code);
- S.inf={until:Date.now()+APROMO.minutes*60000,c0:S.coins,g0:S.gems||0};S.coins=S.gems=INF;
+ S.inf={until:Date.now()+APROMO.minutes*60000};S.infPerm=true;S.coins=S.gems=INF;
  save();refresh();$('pcode').value='';st.textContent='';sfx(900,.3);
  rwShow()}
 function rwShow(){
  const o=$('rw'),tx=$('rwTx');o.querySelectorAll('.cf').forEach(e=>e.remove());
  $('rwImg').src=CH.find(c=>c.id===APROMO.ch).body;
- const words='Շնորհավորում ենք։ Դուք ստացաք անվերջ կոպեկներ և ալմաստներ 30 րոպեով։'.split(' ');let n=0;
+ const words='Շնորհավորում ենք։ Դուք ստացաք անվերջ կոպեկներ և ալմաստներ առանց ժամանակի սահմանափակման։ Կոդը գործում է 1 ժամ։'.split(' ');let n=0;
  tx.innerHTML=words.map(w=>'@@LT@@span class="w">'+[...w].map(c=>'@@LT@@span style="animation-delay:'+(0.9+(n++)*.045).toFixed(2)+'s">'+c+'@@LT@@/span>').join('')+'@@LT@@/span>').join(' ');
- $('rwBn').textContent='♾️ 🪙 + 💎 · 30 րոպե';
+ $('rwBn').textContent='♾️ 🪙 + 💎 · ընդմիշտ';
  const cols=['#ffc83d','#ff5470','#3de0b0','#7fe3ff','#c084fc','#fff'];
  for(let i=0;i@@LT@@60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%cols.length]+';animation-duration:'+(2.6+Math.random()*2.4).toFixed(2)+'s;animation-delay:'+(Math.random()*1.8).toFixed(2)+'s';o.appendChild(e)}
  o.classList.add('on');[700,1100,1500].forEach((t,i)=>setTimeout(()=>sfx(600+i*250,.25),t)) }
